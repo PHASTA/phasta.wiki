@@ -1,4 +1,6 @@
-## Build On Stampede
+__TOC__
+
+==Build On Stampede==
 
 Setup the environment:
 
