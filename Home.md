@@ -22,10 +22,12 @@ Create a toolchain file 'StampedePhi.cmake' with the following contents:
     set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
 Then create a build directory:
+
     mkdir buildPhi
     cd buildPhi
 
 and run the following cmake command to configure the build:  
+
     CC=icc CXX=icpc FC=ifort  \
     cmake \
       -DCMAKE_TOOLCHAIN_FILE=../StampedePhi.cmake \
