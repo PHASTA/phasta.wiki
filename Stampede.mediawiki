@@ -5,9 +5,9 @@ __TOC__
 See the Stampede wiki page for system details
 https://portal.xsede.org/tacc-stampede
 
-==Build==
+=Build=
 
-===Setup the environment===
+==Setup the environment==
 
 <pre>
 module swap intel intel/15.0.2
@@ -15,7 +15,7 @@ module swap mvapich2 impi/5.0.2
 module load cmake
 </pre>
 
-===Create a toolchain file===
+==Create a toolchain file==
 
 Create 'StampedePhi.cmake' with the following contents
 
@@ -40,14 +40,14 @@ set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 </pre>
 
-===Create a build directory===
+==Create a build directory==
 
 <pre>
 mkdir buildPhi
 cd buildPhi
 </pre>
 
-===Run CMake===  
+==Run CMake==
 
 <pre>
 CC=icc CXX=icpc FC=ifort  \
@@ -59,22 +59,22 @@ cmake \
   ..
 </pre>
 
-===Build===
+==Build==
 
 <pre>
 make VERBOSE=1
 </pre>
 
-==Running==
+=Run=
 
-===Setup the environment===
+==Setup the environment==
 
 <pre>
 module swap intel intel/15.0.2
 module swap mvapich2 impi/5.0.2
 </pre>
 
-===Create a run script===
+==Create a run script==
 
 Create 'runPhi.sh' with the following contents
 
@@ -84,7 +84,7 @@ export MIC_PPN=NumProcessesPerPhi
 ibrun.symm -m /path/to/buildPhi/bin/phastaC.exe
 </pre>
 
-===Submit the job===
+==Submit the job==
 
 Note, '-n' specifies the total number of host processes.  Since we are not running on the host processes we will set '-n' to equal the number of nodes; a value of zero is not valid.
 
