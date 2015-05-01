@@ -1,6 +1,6 @@
 ## Build On Stampede
 
-Create a toolchain file with the following:
+Create a toolchain file 'StampedePhi.cmake' with the following contents:
 
     set(CMAKE_SYSTEM_NAME Linux)
     set(CMAKE_C_COMPILER icc)
@@ -20,3 +20,16 @@ Create a toolchain file with the following:
         /opt/apps/intel15/impi/5.0.2.044/mic/lib)
     set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
     set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+
+Then create a build directory:
+    mkdir buildPhi
+    cd buildPhi
+
+and run the following cmake command to configure the build:  
+    CC=icc CXX=icpc FC=ifort  \
+    cmake \
+      -DCMAKE_TOOLCHAIN_FILE=../StampedePhi.cmake \
+      -DCMAKE_BUILD_TYPE=Debug \
+      -DPHASTA_INCOMPRESSIBLE=OFF \
+      -DPHASTA_COMPRESSIBLE=ON \
+      ..  
