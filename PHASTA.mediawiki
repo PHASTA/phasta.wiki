@@ -1,6 +1,11 @@
 __TOC__
 
-==Build On Stampede==
+=Stampede=
+
+See the Stampede wiki page for system details
+https://portal.xsede.org/tacc-stampede
+
+==Build==
 
 Setup the environment:
 
@@ -58,7 +63,7 @@ Build:
 make VERBOSE=1
 </pre>
 
-==Running on Stampede==
+==Running==
 
 Setup the environment:
 
@@ -71,7 +76,7 @@ Create a run script 'runPhi.sh' with the following contents:
 
 <pre>
 #!/bin/bash 
-export MIC_PPN=2  # number of MPI processes per phi
+export MIC_PPN=NumProcessesPerPhi
 ibrun.symm -m /path/to/buildPhi/bin/phastaC.exe
 </pre>
 
@@ -79,5 +84,5 @@ Submit the job:
 
 <pre>
 cd path/to/case/directory # should contain a N-procs_case sub-directory
-sbatch -N 1 -t 5 ./runPhi.sh
+sbatch -N numNodes -t timeInMinutes ./runPhi.sh
 </pre>
