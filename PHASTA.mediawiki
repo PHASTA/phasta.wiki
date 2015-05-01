@@ -17,7 +17,9 @@ module swap mvapich2 impi/5.0.2
 module load cmake
 </pre>
 
-Create a toolchain file 'StampedePhi.cmake' with the following contents:
+===Create a toolchain file===
+
+Create 'StampedePhi.cmake' with the following contents
 
 <pre>
 set(CMAKE_SYSTEM_NAME Linux)
@@ -47,7 +49,7 @@ mkdir buildPhi
 cd buildPhi
 </pre>
 
-and run the following cmake command to configure the build:  
+===Run Cmake===  
 
 <pre>
 CC=icc CXX=icpc FC=ifort  \
@@ -74,7 +76,9 @@ module swap intel intel/15.0.2
 module swap mvapich2 impi/5.0.2
 </pre>
 
-===Create a run script 'runPhi.sh' with the following contents===
+===Create a run script===
+
+Create 'runPhi.sh' with the following contents
 
 <pre>
 #!/bin/bash 
