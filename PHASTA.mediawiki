@@ -2,6 +2,8 @@ __TOC__
 
 =Stampede=
 
+**The following instructions are for execution on the Phi/MIC only; the host processors are not used.**
+
 See the Stampede wiki page for system details
 https://portal.xsede.org/tacc-stampede
 
@@ -84,5 +86,5 @@ Submit the job:
 
 <pre>
 cd path/to/case/directory # should contain a N-procs_case sub-directory
-sbatch -A TG-CTS140031 -p development -N numNodes -t timeInMinutes ./runPhi.sh
+sbatch -A TG-CTS140031 -p development -N numNodes -n numNodes -t timeInMinutes ./runPhi.sh
 </pre>
