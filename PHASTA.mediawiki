@@ -2,7 +2,7 @@ __TOC__
 
 =Stampede=
 
-**The following instructions are for execution on the Phi/MIC only; the host processors are not used.**
+'''The following instructions are for execution on the Phi/MIC only; the host processors are not used.'''
 
 See the Stampede wiki page for system details
 https://portal.xsede.org/tacc-stampede
