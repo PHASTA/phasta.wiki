@@ -4,9 +4,11 @@ __TOC__
 
 Setup the environment:
 
-    module swap intel intel/15.0.2
-    module swap mvapich impi/5.0.2
-    module load cmake
+<pre>
+module swap intel intel/15.0.2
+module swap mvapich impi/5.0.2
+module load cmake
+</pre>
 
 Create a toolchain file 'StampedePhi.cmake' with the following contents:
 
@@ -33,37 +35,50 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
 Create a build directory:
 
-    mkdir buildPhi
-    cd buildPhi
+<pre>
+mkdir buildPhi
+cd buildPhi
+</pre>
 
 and run the following cmake command to configure the build:  
 
-    CC=icc CXX=icpc FC=ifort  \
-    cmake \
-      -DCMAKE_TOOLCHAIN_FILE=../StampedePhi.cmake \
-      -DCMAKE_BUILD_TYPE=Debug \
-      -DPHASTA_INCOMPRESSIBLE=OFF \
-      -DPHASTA_COMPRESSIBLE=ON \
-      ..  
+<pre>
+CC=icc CXX=icpc FC=ifort  \
+cmake \
+  -DCMAKE_TOOLCHAIN_FILE=../StampedePhi.cmake \
+  -DCMAKE_BUILD_TYPE=Debug \
+  -DPHASTA_INCOMPRESSIBLE=OFF \
+  -DPHASTA_COMPRESSIBLE=ON \
+  ..
+</pre>
 
 Build:
 
-    make VERBOSE=1
+<pre>
+make VERBOSE=1
+</pre>
 
 ==Running on Stampede==
 
 Setup the environment:
 
-    module swap intel intel/15.0.2
-    module swap mvapich impi/5.0.2
+<pre>
+module swap intel intel/15.0.2
+module swap mvapich impi/5.0.2
+module load cmake
+</pre>
 
 Create a run script 'runPhi.sh' with the following contents:
 
-    #!/bin/bash 
-    export MIC_PPN=2  # number of MPI processes per phi
-    ibrun.symm -m /path/to/buildPhi/bin/phastaC.exe
+<pre>
+#!/bin/bash 
+export MIC_PPN=2  # number of MPI processes per phi
+ibrun.symm -m /path/to/buildPhi/bin/phastaC.exe
+</pre>
 
 Submit the job:
 
-    cd path/to/case/directory # should contain a N-procs_case sub-directory
-    sbatch -N 1 -t 5 ./runPhi.sh
+<pre>
+cd path/to/case/directory # should contain a N-procs_case sub-directory
+sbatch -N 1 -t 5 ./runPhi.sh
+</pre>
