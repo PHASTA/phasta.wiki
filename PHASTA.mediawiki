@@ -84,6 +84,8 @@ ibrun.symm -m /path/to/buildPhi/bin/phastaC.exe
 
 Submit the job:
 
+Note, '-n' specifies the total number of host processes.  Since we are not running on the host processes we will set '-n' to equal the number of nodes; a value of zero is not valid.
+
 <pre>
 cd path/to/case/directory # should contain a N-procs_case sub-directory
 sbatch -A TG-CTS140031 -p development -N numNodes -n numNodes -t timeInMinutes ./runPhi.sh
