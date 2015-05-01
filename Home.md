@@ -1,5 +1,11 @@
 ## Build On Stampede
 
+Setup the environment:
+
+    module swap intel intel/15.0.2
+    module swap mvapich impi/5.0.2
+    module load cmake
+
 Create a toolchain file 'StampedePhi.cmake' with the following contents:
 
     set(CMAKE_SYSTEM_NAME Linux)
@@ -21,7 +27,7 @@ Create a toolchain file 'StampedePhi.cmake' with the following contents:
     set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
     set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
-Then create a build directory:
+Create a build directory:
 
     mkdir buildPhi
     cd buildPhi
@@ -35,3 +41,7 @@ and run the following cmake command to configure the build:
       -DPHASTA_INCOMPRESSIBLE=OFF \
       -DPHASTA_COMPRESSIBLE=ON \
       ..  
+
+Build:
+
+   make VERBOSE=1
