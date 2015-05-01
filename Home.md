@@ -44,4 +44,4 @@ and run the following cmake command to configure the build:
 
 Build:
 
-   make VERBOSE=1
+    make VERBOSE=1
