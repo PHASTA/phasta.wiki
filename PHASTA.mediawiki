@@ -65,7 +65,6 @@ Setup the environment:
 <pre>
 module swap intel intel/15.0.2
 module swap mvapich impi/5.0.2
-module load cmake
 </pre>
 
 Create a run script 'runPhi.sh' with the following contents:
