@@ -45,3 +45,21 @@ and run the following cmake command to configure the build:
 Build:
 
     make VERBOSE=1
+
+## Running on Stampede
+
+Setup the environment:
+
+    module swap intel intel/15.0.2
+    module swap mvapich impi/5.0.2
+
+Create a run script 'runPhi.sh' with the following contents:
+
+    #!/bin/bash 
+    export MIC_PPN=2  # number of MPI processes per phi
+    ibrun.symm -m /path/to/buildPhi/bin/phastaC.exe
+
+Submit the job:
+
+    cd path/to/case/directory # should contain a N-procs_case sub-directory
+    sbatch -N 1 -t 5 ./runPhi.sh
