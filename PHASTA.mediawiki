@@ -9,7 +9,7 @@ https://portal.xsede.org/tacc-stampede
 
 ==Build==
 
-Setup the environment:
+===Setup the environment===
 
 <pre>
 module swap intel intel/15.0.2
@@ -40,7 +40,7 @@ set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 </pre>
 
-Create a build directory:
+===Create a build directory===
 
 <pre>
 mkdir buildPhi
@@ -59,7 +59,7 @@ cmake \
   ..
 </pre>
 
-Build:
+===Build===
 
 <pre>
 make VERBOSE=1
@@ -67,14 +67,14 @@ make VERBOSE=1
 
 ==Running==
 
-Setup the environment:
+===Setup the environment===
 
 <pre>
 module swap intel intel/15.0.2
 module swap mvapich2 impi/5.0.2
 </pre>
 
-Create a run script 'runPhi.sh' with the following contents:
+===Create a run script 'runPhi.sh' with the following contents===
 
 <pre>
 #!/bin/bash 
@@ -82,7 +82,7 @@ export MIC_PPN=NumProcessesPerPhi
 ibrun.symm -m /path/to/buildPhi/bin/phastaC.exe
 </pre>
 
-Submit the job:
+===Submit the job===
 
 Note, '-n' specifies the total number of host processes.  Since we are not running on the host processes we will set '-n' to equal the number of nodes; a value of zero is not valid.
 
