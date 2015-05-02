@@ -80,6 +80,7 @@ Create 'runPhi.sh' with the following contents
 
 <pre>
 #!/bin/bash 
+export MIC_MY_NSLOTS=TotalNumProcesses
 export MIC_PPN=NumProcessesPerPhi
 ibrun.symm -m /path/to/buildPhi/bin/phastaC.exe
 </pre>
