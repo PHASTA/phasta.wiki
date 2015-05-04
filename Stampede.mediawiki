@@ -50,7 +50,6 @@ cd buildPhi
 ==Run CMake==
 
 <pre>
-CC=icc CXX=icpc FC=ifort  \
 cmake \
   -DCMAKE_TOOLCHAIN_FILE=../StampedePhi.cmake \
   -DCMAKE_BUILD_TYPE=Debug \
