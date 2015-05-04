@@ -27,7 +27,7 @@ set(CMAKE_Fortran_COMPILER ifort)
 set(CMAKE_AR /usr/bin/ar CACHE STRING "" FORCE)
 
 set(CMAKE_C_FLAGS -mmic CACHE STRING "" FORCE)
-set(CMAKE_CXX_FLAGS -mmic CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS "-mmic -Wl,-rpath-link=/opt/apps/intel/15/composer_xe_2015.2.164/compiler/lib/mic/ -Wl,--as-needed" CACHE STRING "" FORCE)
 set(CMAKE_Fortran_FLAGS -mmic CACHE STRING "" FORCE)
 set(CMAKE_FIND_ROOT_PATH 
     /usr/linux-k1om-4.7/linux-k1om/usr/lib64/
