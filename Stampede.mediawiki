@@ -79,6 +79,14 @@ Create 'runPhi.sh' with the following contents
 
 <pre>
 #!/bin/bash 
+#Force use of the eager protocol. This allowed mpi jobs with > 1024 ranks
+# to run using impi 4.  It is not known if this issue still exists for impi 5.
+large=$((16*1024*1024*1024))  #buwhahahahah
+export I_MPI_EAGER_THRESHOLD=$large
+export I_MPI_INTRANODE_EAGER_THRESHOLD=$large
+export MIC_I_MPI_EAGER_THRESHOLD=$large
+export MIC_I_MPI_INTRANODE_EAGER_THRESHOLD=$large
+
 export MIC_MY_NSLOTS=TotalNumProcesses
 export MIC_PPN=NumProcessesPerPhi
 ibrun.symm -m /path/to/buildPhi/bin/phastaC.exe
