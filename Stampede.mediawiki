@@ -34,8 +34,7 @@ set(CMAKE_FIND_ROOT_PATH
     /usr/linux-k1om-4.7/linux-k1om/usr/
     /opt/apps/intel15/impi/5.0.2.044/mic/lib/release_mt 
     /opt/apps/intel15/impi/5.0.2.044/mic/lib/
-    /opt/apps/intel15/impi/5.0.2.044/mic/
-    /opt/apps/intel15/impi/5.0.2.044/mic/lib)
+    /opt/apps/intel15/impi/5.0.2.044/mic/)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 </pre>
