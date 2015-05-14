@@ -32,12 +32,17 @@ set(CMAKE_AR /usr/bin/ar CACHE STRING "" FORCE)
 set(d "/opt/intel/parallel_studio_xe_2015_update2/compilers_and_libraries_2016.0.042/linux")
 set(compilermic "${d}/compiler/lib/mic")
 set(mklmic "${d}/mkl/lib/mic")
+set(cxxflags "-mmic -Wl,-rpath-link=${compilermic} -Wl,--as-needed ")
+set(opt "-opt-assume-safe-padding -opt-streaming-stores always -opt-streaming-cache-evict=0")
 
 set(CMAKE_C_FLAGS -mmic CACHE STRING "" FORCE)
-set(CMAKE_CXX_FLAGS 
-    "-mmic -Wl,-rpath-link=${compilermic} -Wl,--as-needed "
-    CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS "${cxxflags}" CACHE STRING "" FORCE)
 set(CMAKE_Fortran_FLAGS -mmic CACHE STRING "" FORCE)
+
+set(CMAKE_C_FLAGS_RELEASE "-mmic ${opt} " CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS_RELEASE "-mmic ${opt} " CACHE STRING "" FORCE)
+set(CMAKE_Fortran_FLAGS_RELEASE "-mmic ${opt} -align array64byte " CACHE STRING "" FORCE)
+
 set(CMAKE_FIND_ROOT_PATH 
     /usr/linux-k1om-4.7/linux-k1om/usr/lib64/
     /usr/linux-k1om-4.7/linux-k1om/usr/
@@ -60,7 +65,7 @@ cd buildPhi
 <pre>
 cmake \
   -DCMAKE_TOOLCHAIN_FILE=../BabbagePhi.cmake \
-  -DCMAKE_BUILD_TYPE=Debug \
+  -DCMAKE_BUILD_TYPE=Release \
   -DPHASTA_INCOMPRESSIBLE=OFF \
   -DPHASTA_COMPRESSIBLE=ON \
   ..
