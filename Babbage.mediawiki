@@ -90,13 +90,18 @@ Create 'runPhi.sh' with the following contents
 <pre>
 #!/bin/bash 
 #Force use of the rendezvous protocol to reduce memory usage.
+export I_MPI_FABRICS=shm:dapl
+export I_MPI_DEBUG=5
+#Force use of the rendezvous protocol to reduce memory usage.
 export I_MPI_EAGER_THRESHOLD=0
 export I_MPI_INTRANODE_EAGER_THRESHOLD=0
-export MIC_I_MPI_EAGER_THRESHOLD=0
-export MIC_I_MPI_INTRANODE_EAGER_THRESHOLD=0
+#connectionless protocol - see the google doc for performance implications
+export I_MPI_DAPL_UD=enable 
+#pin processes to cores
+export I_MPI_PIN_DOMAIN=core
 
 get_micfile 
-mpirun.mic -n <totalProcesses> -hostfile micfile.$PBS_JOBID -ppn <processesPerMIC> ./myexe.mic  
+mpirun.mic -n <totalProcesses> -ppn <processesPerMIC> -hostfile micfile.$PBS_JOBID <executable>  
 </pre>
 
 ==Submit the job==
