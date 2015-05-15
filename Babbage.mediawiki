@@ -113,7 +113,7 @@ cd path/to/case/directory # should contain a N-procs_case sub-directory
 qsub -l nodes=numNodes -l walltime=HH:MM:SS ./runPhi.sh
 </pre>
 
-==Job Script with Multiple Runs==
+=Job Script with Multiple Runs=
 
 <pre>
 #!/bin/bash  -x
