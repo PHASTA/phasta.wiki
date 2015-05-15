@@ -83,7 +83,7 @@ make VERBOSE=1
 
 see above
 
-==Create a run script==
+==Create a job script==
 
 Create 'runPhi.sh' with the following contents
 
@@ -111,4 +111,43 @@ Note, '-n' specifies the total number of host processes.  Since we are not runni
 <pre>
 cd path/to/case/directory # should contain a N-procs_case sub-directory
 qsub -l nodes=numNodes -l walltime=HH:MM:SS ./runPhi.sh
+</pre>
+
+==Job Script with Multiple Runs==
+
+<pre>
+#!/bin/bash  -x
+p=totalNumberOfProcesses
+ppn=processesPerPhi
+numstart=startingTimeStep
+
+cd $PBS_O_WORKDIR
+
+module swap impi/5.0.update1 impi/2016.beta_5.1.0
+module swap intel/15.0.update1 intel/2016.beta 
+
+export I_MPI_FABRICS=shm:dapl
+
+export I_MPI_DEBUG=5
+#Force use of the rendezvous protocol to reduce memory usage.
+export I_MPI_EAGER_THRESHOLD=0
+export I_MPI_INTRANODE_EAGER_THRESHOLD=0
+
+#pin processes to cores
+export I_MPI_PIN_DOMAIN=core
+
+dbg=/path/to/debug/phastaC.exe
+opt=/path/to/optimized/phastaC.exe
+
+get_micfile 
+for exe in dbg opt; do 
+  for ud in 'disable' 'enable'; do
+    #connectionless protocol
+    export I_MPI_DAPL_UD=${ud}
+
+    echo $numstart > ${p}-procs_case/numstart.dat
+    mpirun.mic -n $p -hostfile micfile.$PBS_JOBID -ppn $ppn ${!exe} \
+    &> r${p}.ppn${ppn}.ud${ud}.${exe}.${PBS_JOBID}.log
+  done
+done
 </pre>
