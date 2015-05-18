@@ -1,1 +1,79 @@
-...
+__TOC__
+
+'''The following instructions are for execution on the NERSC Edison System.'''
+
+See the Edison page for system details
+https://www.nersc.gov/users/computational-systems/testbeds/babbage/
+
+=Build=
+
+==Setup the environment==
+
+<pre>
+module load cmake/3.0.0
+</pre>
+
+==Create a toolchain file==
+
+Create 'Edison.cmake' with the following contents
+
+<pre>
+set(CMAKE_SYSTEM_NAME Catamount)
+set(CMAKE_C_COMPILER cc)
+set(CMAKE_CXX_COMPILER CC)
+set(CMAKE_Fortran_COMPILER ftn)
+set(MPI_C_COMPILER cc)
+set(MPI_CXX_COMPILER CC)
+set(MPI_Fortran_COMPILER CC)
+</pre>
+
+Note, setting MPI_XXX_COMPILER seems to be a bit of a hack to prevent cmake FindMPI from finding the wrong headers/libs.  
+
+==Create a build directory==
+
+<pre>
+mkdir buildEdison
+cd buildEdison
+</pre>
+
+==Run CMake==
+
+<pre>
+cmake \
+  -DCMAKE_TOOLCHAIN_FILE=../Edison.cmake \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DPHASTA_INCOMPRESSIBLE=OFF \
+  -DPHASTA_COMPRESSIBLE=ON \
+  ..
+</pre>
+
+==Build==
+
+<pre>
+make VERBOSE=1
+</pre>
+
+=Run=
+
+==Setup the environment==
+
+see above
+
+==Create a single run job script==
+
+Create 'runEdison.sh' with the following contents
+
+<pre>
+#!/bin/bash 
+#pin processes to cores
+export I_MPI_PIN_DOMAIN=core
+</pre>
+
+==Submit the job==
+
+Note, '-n' specifies the total number of host processes.  Since we are not running on the host processes we will set '-n' to equal the number of nodes; a value of zero is not valid.
+
+<pre>
+cd path/to/case/directory # should contain a N-procs_case sub-directory
+qsub -l nodes=numNodes -l walltime=HH:MM:SS ./runPhi.sh
+</pre>
