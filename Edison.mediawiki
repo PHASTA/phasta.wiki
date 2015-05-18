@@ -3,7 +3,7 @@ __TOC__
 '''The following instructions are for execution on the NERSC Edison System.'''
 
 See the Edison page for system details
-https://www.nersc.gov/users/computational-systems/testbeds/babbage/
+http://www.nersc.gov/users/computational-systems/edison/
 
 =Build=
 
