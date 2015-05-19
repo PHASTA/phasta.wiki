@@ -72,8 +72,6 @@ aprun -n numProcesses $exe
 
 ==Submit the job==
 
-Note, '-n' specifies the total number of host processes.  Since we are not running on the host processes we will set '-n' to equal the number of nodes; a value of zero is not valid.
-
 <pre>
 cd path/to/case/directory # should contain a N-procs_case sub-directory
 qsub -l mppwidth=numProcesses -l walltime=HH:MM:SS ./runEdison.sh
