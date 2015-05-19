@@ -65,8 +65,9 @@ Create 'runEdison.sh' with the following contents
 
 <pre>
 #!/bin/bash 
-#pin processes to cores
-export I_MPI_PIN_DOMAIN=core
+cd $PBS_O_WORKDIR
+exe=/path/to/phastaC.exe
+aprun -n numProcesses $exe
 </pre>
 
 ==Submit the job==
@@ -75,5 +76,5 @@ Note, '-n' specifies the total number of host processes.  Since we are not runni
 
 <pre>
 cd path/to/case/directory # should contain a N-procs_case sub-directory
-qsub -l nodes=numNodes -l walltime=HH:MM:SS ./runPhi.sh
+qsub -l mppwidth=numProcesses -l walltime=HH:MM:SS ./runEdison.sh
 </pre>
