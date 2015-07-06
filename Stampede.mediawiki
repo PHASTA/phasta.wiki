@@ -26,15 +26,27 @@ set(CMAKE_CXX_COMPILER icpc)
 set(CMAKE_Fortran_COMPILER ifort)
 set(CMAKE_AR /usr/bin/ar CACHE STRING "" FORCE)
 
+set(intel "/opt/apps/intel/15/composer_xe_2015.2.164")
+set(impi "/opt/apps/intel15/impi/5.0.2.044")
+set(compilermic "${intel}/compiler/lib/mic")
+set(cxxflags "-mmic -Wl,-rpath-link=${compilermic} -Wl,--as-needed ")
+set(opt "-opt-assume-safe-padding -opt-streaming-stores always -opt-streaming-cache-evict=0")
+
 set(CMAKE_C_FLAGS -mmic CACHE STRING "" FORCE)
-set(CMAKE_CXX_FLAGS "-mmic -Wl,-rpath-link=/opt/apps/intel/15/composer_xe_2015.2.164/compiler/lib/mic/ -Wl,--as-needed" CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS "${cxxflags}" CACHE STRING "" FORCE)
 set(CMAKE_Fortran_FLAGS -mmic CACHE STRING "" FORCE)
+
+set(CMAKE_C_FLAGS_RELEASE "-mmic ${opt} " CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS_RELEASE "-mmic ${opt} " CACHE STRING "" FORCE)
+set(CMAKE_Fortran_FLAGS_RELEASE "-mmic ${opt} -align array64byte " CACHE STRING "" FORCE)
+
 set(CMAKE_FIND_ROOT_PATH 
     /usr/linux-k1om-4.7/linux-k1om/usr/lib64/
     /usr/linux-k1om-4.7/linux-k1om/usr/
-    /opt/apps/intel15/impi/5.0.2.044/mic/lib/release_mt 
-    /opt/apps/intel15/impi/5.0.2.044/mic/lib/
-    /opt/apps/intel15/impi/5.0.2.044/mic/)
+    ${impi}/mic/lib/release_mt
+    ${impi}/mic/lib/
+    ${impi}/mic/)
+
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 </pre>
@@ -51,7 +63,7 @@ cd buildPhi
 <pre>
 cmake \
   -DCMAKE_TOOLCHAIN_FILE=../StampedePhi.cmake \
-  -DCMAKE_BUILD_TYPE=Debug \
+  -DCMAKE_BUILD_TYPE=Release \
   -DPHASTA_INCOMPRESSIBLE=OFF \
   -DPHASTA_COMPRESSIBLE=ON \
   ..
