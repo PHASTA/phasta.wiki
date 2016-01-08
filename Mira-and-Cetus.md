@@ -26,7 +26,7 @@ Submit the job and run as you would normally.  Optionally, Tau variables can be 
     --envs TAU_PROFILE_FORMAT="merged":TAU_CALLPATH=1
 
 ### Analysis
-Combine the profile.*.* files from your run directory:
+Combine the profile.*.* files from your run directory.  Note, paraprof will report out of memory errors if it tries to pack 64K files.  Use
 
     cd ####-procs_case
-    paraprof --pack filename.ppk
+    paraprof --pack --range 0-256 0_512.ppk
