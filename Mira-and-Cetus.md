@@ -4,6 +4,8 @@
 
 [2015 Mira Performance Bootcamp presentation](http://www.alcf.anl.gov/files/TAU_Performance_System.pdf)
 
+[Mira/Cetus/Vesta Tau User Guide](http://www.alcf.anl.gov/user-guides/tuning-and-analysis-utilities-tau)
+
 ### Setup
 
     soft add +tau-latest
