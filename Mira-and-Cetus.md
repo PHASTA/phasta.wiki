@@ -29,4 +29,4 @@ Submit the job and run as you would normally.  Optionally, Tau variables can be 
 Combine the profile.*.* files from your run directory.  Note, paraprof will report out of memory errors if it tries to pack 64K files.  Use
 
     cd ####-procs_case
-    paraprof --pack --range 0-256 0_512.ppk
+    paraprof --pack --range 0-256 0_256.ppk
