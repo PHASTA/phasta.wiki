@@ -26,4 +26,7 @@ Submit the job and run as you would normally.  Optionally, Tau variables can be 
     --envs TAU_PROFILE_FORMAT="merged":TAU_CALLPATH=1
 
 ### Analysis
+Combine the profile.*.* files from your run directory:
 
+    cd ####-procs_case
+    paraprof --pack filename.ppk
