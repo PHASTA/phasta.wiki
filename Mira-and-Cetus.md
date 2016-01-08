@@ -9,7 +9,7 @@
 ### One-time Setup
 Run the the following command *once* to setup PerfExplorer.
 
-   perfdmf_configure --create-default
+    perfdmf_configure --create-default
 
 ### Setup
 Run the following commands in each terminal/session.
