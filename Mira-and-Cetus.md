@@ -6,11 +6,6 @@
 
 [Mira/Cetus/Vesta Tau User Guide](http://www.alcf.anl.gov/user-guides/tuning-and-analysis-utilities-tau)
 
-### One-time Setup
-Run the the following command *once* to setup PerfExplorer.
-
-    perfdmf_configure --create-default
-
 ### Setup
 Run the following commands in each terminal/session.
 
@@ -21,12 +16,11 @@ Run the following commands in each terminal/session.
 
 ### Running 
 
-Submit the job and run as you would normally.  Optionally, Tau variables can be passed to runjob or qsub to control its behavior.  For example, to merge output and enable call stack tracing pass the following environment settings:
+Submit the job and run as you would normally.  Optionally, Tau variables can be passed to qsub (can't get it working with runjob....) to control its behavior.  For example, to merge profile data into a single file (strongly recommended) pass the following environment setting to qsub:
 
-    --envs TAU_PROFILE_FORMAT="merged":TAU_CALLPATH=1
+    --env TAU_PROFILE_FORMAT="merged"
 
 ### Analysis
-Combine the profile.*.* files from your run directory.  Note, paraprof will report out of memory errors if it tries to pack 64K files.  Use
+paraprof will report out of memory errors if it is run on a cetus/mira front end node on data from a 64K process case.  Copy the tauprofile.xml file, ~260MB compressed for 64K processes, to a local system and run paraprof.
 
-    cd ####-procs_case
-    paraprof --pack --range 0-256 0_256.ppk
+ 
