@@ -10,7 +10,6 @@
 Run the following commands in each terminal/session.
 
     soft add +tau-latest
-    export TAU_MAKEFILE=$TAU/
 
 ### Building 
 
