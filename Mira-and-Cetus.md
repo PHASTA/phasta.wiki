@@ -44,13 +44,13 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 # does not want those vars to be empty strings.
 set(MPI_Fortran_COMPILER mpixlf90)
 set(MPI_Fortran_INCLUDE_PATH "/bgsys/drivers/V1R2M2/ppc64")
-set(MPI_Fortran_LIBRARIES "m")
+set(MPI_Fortran_LIBRARIES "c")
 set(MPI_C_COMPILER mpixlc)
 set(MPI_C_INCLUDE_PATH "/bgsys/drivers/V1R2M2/ppc64/comm/include")
-set(MPI_C_LIBRARIES "m")
+set(MPI_C_LIBRARIES "c")
 set(MPI_CXX_COMPILER mpixlcxx)
 set(MPI_CXX_INCLUDE_PATH "/bgsys/drivers/V1R2M2/ppc64/comm/lib/xl")
-set(MPI_CXX_LIBRARIES "m")
+set(MPI_CXX_LIBRARIES "c")
 ```
 
 Create a cmake script config-xl-tau.sh with the following contents:
@@ -58,16 +58,17 @@ Create a cmake script config-xl-tau.sh with the following contents:
 ```
 #!/bin/bash -ex
 export TAU_MAKEFILE=$TAU/Makefile.tau-bgqtimers-papi-mpi-pdt
-opt='-g -O2 -qstrict '
+opt=" -O2 -optKeepFiles -tau_options='-optTauSelectFile=/path/to/selectfile' "
 les=/path/to/libles.a
 toolchain=/path/to/bgq-xl-tau.cmake
 
 cmake .. \
 --debug-output \
 -DCMAKE_TOOLCHAIN_FILE=$toolchain \
--DCMAKE_C_FLAGS="$opt" \
--DCMAKE_CXX_FLAGS="$opt" \
--DCMAKE_Fortran_FLAGS="$opt" \
+-DCMAKE_BUILD_TYPE="Release" \
+-DCMAKE_C_FLAGS_RELEASE="$opt" \
+-DCMAKE_CXX_FLAGS_RELEASE="$opt" \
+-DCMAKE_Fortran_FLAGS_RELEASE="$opt" \
 \
 -DPHASTA_INCOMPRESSIBLE=ON \
 -DPHASTA_COMPRESSIBLE=ON \
@@ -104,11 +105,12 @@ startingtimestep=76800
 procscasedir=65536-procs_case-SyncIO-64-Parma
 exe=/home/cwsmith/projects/mrPhasta/build-tau/bin/phastaIC.exe
 BG_OPTS="BG_SHAREDMEMSIZE=64MB:PAMID_VERBOSE=1"
-TAU_OPTS="TAU_PROFILE_FORMAT=merged:PHASTA_CONFIG=/gpfs/mira-fs0/projects/UnsAdaptCFD_tesp/cwsmith/phastaParmaDec2015"
+TAU_OPTS="TAU_PROFILE_FORMAT=merged:TAU_METRICS=BGQ_TIMERS:PAPI_L1_DCM"
+PHASTA_OPTS="PHASTA_CONFIG=/gpfs/mira-fs0/projects/UnsAdaptCFD_tesp/cwsmith/phastaParmaDec2015"
 ln -snf $procscasedir $processes-procs_case
 echo $startingtimestep > $processes-procs_case/numstart.dat
 echo "processes=$processes ppn=$ppn nodes=$nodes startingtimestep=$startingtimestep "
-qsub -t 30 -n $nodes --mode c${ppn} -A $project -M $email --env $TAU_OPTS --env $BG_OPTS $exe solver.mr.inp
+qsub -t 30 -n $nodes --mode c${ppn} -A $project -M $email --env $TAU_OPTS --env $PHASTA_OPTS --env $BG_OPTS $exe solver.mr.inp
 ```
 
 ### Analysis
