@@ -114,6 +114,30 @@ qsub -t 30 -n $nodes --mode c${ppn} -A $project -M $email --env $TAU_OPTS --env 
 ```
 
 ### Analysis
-paraprof will report out of memory errors if it is run on a cetus/mira front end node on data from a 64K process case.  Copy the tauprofile.xml file, ~260MB compressed for 64K processes, to a local system and run paraprof.
+
+The tau profile data will be written to the N-procs_case directory as tauprofile.xml .
+
+Run the following steps on the cooley front end node.
+
+#### Setup the environment
+
+For some reason there is no tau soft package on cooley, so do the following before running paraprof:
+
+   export PATH=${PATH}:\
+   /soft/perftools/tau/pdt_latest/x86_64/bin:\
+   /soft/perftools/tau/tau_latest/x86_64/bin
+   export TAU=/soft/perftools/tau/tau_latest/x86_64/lib
+
+#### Compress the profile data
+
+Write the compressed profile data to /path/to/tauprofile.ppk
+
+    paraprof --pack /path/to/tauprofile.ppk /path/to/N-procs_case/tauprofile.xml
+
+The compressed file will load faster in paraprof and consume less disk space.
+
+#### Run paraprof
+
+   paraprof /path/to/tauprofile.ppk
 
  
