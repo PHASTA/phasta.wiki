@@ -123,10 +123,12 @@ Run the following steps on the cooley front end node.
 
 For some reason there is no tau soft package on cooley, so do the following before running paraprof:
 
-   export PATH=${PATH}:\
-   /soft/perftools/tau/pdt_latest/x86_64/bin:\
-   /soft/perftools/tau/tau_latest/x86_64/bin
-   export TAU=/soft/perftools/tau/tau_latest/x86_64/lib
+```
+export PATH=${PATH}:\
+/soft/perftools/tau/pdt_latest/x86_64/bin:\
+/soft/perftools/tau/tau_latest/x86_64/bin
+export TAU=/soft/perftools/tau/tau_latest/x86_64/lib
+```
 
 #### Compress the profile data
 
