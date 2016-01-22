@@ -105,7 +105,7 @@ startingtimestep=76800
 procscasedir=65536-procs_case-SyncIO-64-Parma
 exe=/home/cwsmith/projects/mrPhasta/build-tau/bin/phastaIC.exe
 BG_OPTS="BG_SHAREDMEMSIZE=64MB:PAMID_VERBOSE=1"
-TAU_OPTS="TAU_PROFILE_FORMAT=merged:TAU_METRICS=BGQ_TIMERS:PAPI_L1_DCM"
+TAU_OPTS="TAU_PROFILE_FORMAT=merged:TAU_METRICS=BGQ_TIMERS:PAPI_L1_DCM:PAPI_NATIVE_PEVT_L2_MISSES_SLICE"
 PHASTA_OPTS="PHASTA_CONFIG=/gpfs/mira-fs0/projects/UnsAdaptCFD_tesp/cwsmith/phastaParmaDec2015"
 ln -snf $procscasedir $processes-procs_case
 echo $startingtimestep > $processes-procs_case/numstart.dat
