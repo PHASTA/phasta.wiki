@@ -72,7 +72,7 @@ cmake .. \
 \
 -DPHASTA_INCOMPRESSIBLE=ON \
 -DPHASTA_COMPRESSIBLE=ON \
--DACUSOLVE_LIB=$les
+-DLESLIB=$les
 ```
 
 Configure and make:
