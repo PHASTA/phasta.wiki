@@ -10,6 +10,7 @@
 Run the following commands in each terminal/session.
 
     soft add +tau-latest
+    export TAU_MAKEFILE=$TAU/Makefile.tau-bgqtimers-papi-mpi-pdt
 
 ### Building 
 
@@ -57,7 +58,6 @@ Create a cmake script config-xl-tau.sh with the following contents:
 
 ```
 #!/bin/bash -ex
-export TAU_MAKEFILE=$TAU/Makefile.tau-bgqtimers-papi-mpi-pdt
 opt=" -O2 -optKeepFiles -tau_options='-optTauSelectFile=/path/to/selectfile' "
 les=/path/to/libles.a
 toolchain=/path/to/bgq-xl-tau.cmake
@@ -78,6 +78,7 @@ cmake .. \
 Configure and make:
 
 ```
+   # this will fail if TAU_MAKEFILE is not set - see setup above
    chmod +x config-xl-tau.sh
    mkdir build-xl-tau
    cd build-xl-tau
