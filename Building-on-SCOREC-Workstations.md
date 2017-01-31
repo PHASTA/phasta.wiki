@@ -1,0 +1,45 @@
+## Universal Setup
+
+Download the tarball with the test cases:
+```
+wget www.scorec.rpi.edu/~cwsmith/phastaChefTests.tar.gz .
+tar xzf phastaChefTests.tar.gz # use for CASES path below
+```
+
+## Debian Jessie 
+
+### Setup
+
+```
+module load cmake mpich3/3.1.2-thread-multiple libles
+git clone git@github.com:PHASTA/phasta.git
+mkdir build-phasta-jessie
+cd build-phasta-jessie
+```
+
+### Configure
+
+```
+cmake \
+-DCMAKE_C_COMPILER=gcc \
+-DCMAKE_CXX_COMPILER=g++ \
+-DCMAKE_Fortran_COMPILER=gfortran \
+-DCMAKE_BUILD_TYPE=Debug \
+-DPHASTA_INCOMPRESSIBLE=ON \
+-DPHASTA_COMPRESSIBLE=ON \
+-DPHASTA_USE_LESLIB=ON \
+-DLESLIB=$LIBLES \
+-DPHASTA_USE_SVLS=OFF \
+-DPHASTA_USE_PETSC=OFF \    
+-DPHASTA_TESTING=ON \
+-DCASES=/path/to/phastaCases/ \
+../phasta
+```
+
+### Build
+
+```make```
+
+### Test
+
+```ctest```
