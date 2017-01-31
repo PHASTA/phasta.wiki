@@ -8,6 +8,8 @@ tar xzf phastaChefTests.tar.gz # use for CASES path below
 
 ## Debian Jessie 
 
+The following instructions are specific to SCOREC workstations running Debian Jessie.  Check the debian version with the command ```cat /etc/debian_version```.  Version 8 and above are Jessie.  Version 6 is Squeeze.
+
 ### Setup
 
 ```
