@@ -44,7 +44,14 @@ cmake \
 ```
 make
 ```
-If successful you should see
+
+If successful you should see output like the following.
+
+```
+...
+Linking CXX executable ../../bin/M2NFixBnd
+[100%] Built target M2NFixBnd
+```
 
 ### Test
 
