@@ -43,6 +43,7 @@ cmake \
 ```
 make
 ```
+If successful you should see
 
 ### Test
 
