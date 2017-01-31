@@ -40,8 +40,12 @@ cmake \
 
 ### Build
 
-```make```
+```
+make
+```
 
 ### Test
 
-```ctest```
+```
+ctest
+```
