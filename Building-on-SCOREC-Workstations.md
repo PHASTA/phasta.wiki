@@ -58,3 +58,14 @@ Linking CXX executable ../../bin/M2NFixBnd
 ```
 ctest
 ```
+
+If successful you should see:
+
+```
+100% tests passed, 0 tests failed out of 23
+
+Label Time Summary:
+phsolver_common    =   0.30 sec
+
+Total Test time (real) =  31.85 sec
+```
